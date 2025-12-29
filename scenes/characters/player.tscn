@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=3 uid="uid://0smsedw41yj8"]
+
+[ext_resource type="Script" uid="uid://dubi47pl48olb" path="res://scripts/player.gd" id="1_yewv4"]
+[ext_resource type="PackedScene" uid="uid://bh661m35me1w4" path="res://scenes/characters/character_mvp.tscn" id="2_76oj4"]
+[ext_resource type="Script" uid="uid://du8nxdxbmqk8u" path="res://addons/health_component/health_component.gd" id="3_76oj4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1bdar"]
+height = 1.5
+
+[node name="Character" type="CharacterBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00692081, 0.00900555, -0.000524521)
+collision_mask = 2
+slide_on_ceiling = false
+wall_min_slide_angle = 0.0174533
+script = ExtResource("1_yewv4")
+
+[node name="CharacterModel" parent="." instance=ExtResource("2_76oj4")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00227153, 0.759063, -0.0157216)
+shape = SubResource("CapsuleShape3D_1bdar")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_76oj4")
+CURRENT_HEALTH = 100
+metadata/_custom_type_script = "uid://du8nxdxbmqk8u"
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("3_76oj4")
+CURRENT_HEALTH = 100
+HEALTH_REGEN = 5
+CANNOT_DIE = true
+metadata/_custom_type_script = "uid://du8nxdxbmqk8u"
+
+[node name="CameraPivot" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -0.600879, 1.40804, -1.90563)
+
+[node name="CameraFirstPerson" type="Marker3D" parent="."]
+transform = Transform3D(-1, 0, 1.50996e-07, 0, 1, 0, -1.50996e-07, 0, -1, -0.600879, 1.40804, -1.90563)
+visible = false

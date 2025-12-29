@@ -1,0 +1,120 @@
+[gd_scene load_steps=20 format=3 uid="uid://bxt6mm172jvaj"]
+
+[ext_resource type="Shader" uid="uid://b12qsx6l6mdod" path="res://shaders/slash.gdshader" id="1_0mc77"]
+[ext_resource type="Script" uid="uid://dfv2dm06on8yr" path="res://scripts/slash.gd" id="1_4f4bq"]
+[ext_resource type="Script" uid="uid://br1m3tdm27eot" path="res://scenes/attacks/hitbox_general.gd" id="3_mct55"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4f4bq"]
+noise_type = 2
+fractal_gain = 4.0
+cellular_distance_function = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mct55"]
+noise = SubResource("FastNoiseLite_4f4bq")
+
+[sub_resource type="Gradient" id="Gradient_4f4bq"]
+offsets = PackedFloat32Array(0, 0.1, 0.2)
+colors = PackedColorArray(0.74902, 0.25098, 0.74902, 1, 0, 0.501961, 0.501961, 1, 0.678431, 0.847059, 0.901961, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mct55"]
+gradient = SubResource("Gradient_4f4bq")
+
+[sub_resource type="Gradient" id="Gradient_w7ncs"]
+offsets = PackedFloat32Array(0.5, 0.52, 0.54)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j8vqe"]
+gradient = SubResource("Gradient_w7ncs")
+
+[sub_resource type="Gradient" id="Gradient_w3hoq"]
+offsets = PackedFloat32Array(0.2, 0.4, 0.645973, 0.671141, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.498039, 0.498039, 0.498039, 1, 0, 0, 0, 1, 0.0710902, 0.0710902, 0.0710902, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w7ncs"]
+gradient = SubResource("Gradient_w3hoq")
+
+[sub_resource type="Gradient" id="Gradient_j8vqe"]
+offsets = PackedFloat32Array(0.2, 0.5, 0.52)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1bjxl"]
+gradient = SubResource("Gradient_j8vqe")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dgytw"]
+render_priority = 0
+shader = ExtResource("1_0mc77")
+shader_parameter/progress = 0.0
+shader_parameter/derive_progress = 0.0
+shader_parameter/ease_progress = 0.0
+shader_parameter/time_scale = 0.7
+shader_parameter/anim_rot_amt = 0.5
+shader_parameter/base_noise = SubResource("NoiseTexture2D_mct55")
+shader_parameter/arc_degrees = 180.0
+shader_parameter/arc_offset = 0.0
+shader_parameter/width_gradient_mask = SubResource("GradientTexture1D_1bjxl")
+shader_parameter/length_gradient_mask = SubResource("GradientTexture1D_w7ncs")
+shader_parameter/highlight = SubResource("GradientTexture1D_j8vqe")
+shader_parameter/zoom = 0.6
+shader_parameter/rotate_all = 285.0
+shader_parameter/emission_strength = 1.0
+shader_parameter/mix_strength = 1.0
+shader_parameter/color_lookup = SubResource("GradientTexture1D_mct55")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_bxbiv"]
+size = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mct55"]
+size = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w3hoq"]
+size = Vector2(1, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4f4bq"]
+size = Vector2(1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4f4bq"]
+size = Vector3(1, 0.2, 0.5)
+
+[node name="Slash" type="StaticBody3D"]
+script = ExtResource("1_4f4bq")
+isCollisionEnabled = false
+debug = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996494, 0, 0, 0, 0.996494, 0, 0, 0, 0.996494, 0.0125911, 0.00491859, -0.000641465)
+material_override = SubResource("ShaderMaterial_dgytw")
+mesh = SubResource("PlaneMesh_bxbiv")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996494, 0, 0, 0, 0.994817, 0.0577789, 0, -0.0577789, 0.994817, 0.0125911, -0.0129704, -0.000641465)
+material_override = SubResource("ShaderMaterial_dgytw")
+mesh = SubResource("PlaneMesh_bxbiv")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996494, 0, 0, 0, 0.996106, -0.027789, 0, 0.027789, 0.996106, 0.0125911, -0.0219324, -0.000641465)
+material_override = SubResource("ShaderMaterial_dgytw")
+mesh = SubResource("PlaneMesh_bxbiv")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996284, -0.0204691, 1.34384e-12, 0.0204675, 0.996209, -0.0122089, 0.000250785, 0.0122064, 0.996419, 0.0125911, 0.00491859, -0.000641465)
+material_override = SubResource("ShaderMaterial_dgytw")
+mesh = SubResource("PlaneMesh_mct55")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996494, -7.21742e-05, -0.000257866, 8.12065e-05, 0.995876, 0.0350751, 0.000255166, -0.0350752, 0.995876, 0.0125911, 0.00491859, -0.000641465)
+material_override = SubResource("ShaderMaterial_dgytw")
+mesh = SubResource("PlaneMesh_w3hoq")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.996022, 0.0306574, 0, -0.0306338, 0.995255, 0.0391048, 0.00120307, -0.0390863, 0.995726, 0.0125911, 0.00491859, -0.000641465)
+material_override = SubResource("ShaderMaterial_dgytw")
+mesh = SubResource("PlaneMesh_4f4bq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.17193)
+shape = SubResource("BoxShape3D_4f4bq")
+disabled = true
+
+[node name="HitBox" type="Area3D" parent="."]
+script = ExtResource("3_mct55")
+metadata/_custom_type_script = "uid://br1m3tdm27eot"

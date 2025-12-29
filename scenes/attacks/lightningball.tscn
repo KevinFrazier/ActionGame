@@ -1,0 +1,51 @@
+[gd_scene load_steps=10 format=3 uid="uid://bu8ry67u5qp3y"]
+
+[ext_resource type="Script" uid="uid://d2hupfwauwnl6" path="res://scripts/iceball.gd" id="1_awouo"]
+[ext_resource type="Shader" uid="uid://dwg68rfj25g1e" path="res://shaders/lightning.gdshader" id="1_gx073"]
+
+[sub_resource type="Gradient" id="Gradient_7yid8"]
+offsets = PackedFloat32Array(0, 0.75, 0.810811, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hf1ey"]
+noise_type = 2
+fractal_octaves = 3
+fractal_weighted_strength = 0.38
+cellular_return_type = 6
+domain_warp_enabled = true
+domain_warp_amplitude = 20.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_65qmu"]
+in_3d_space = true
+seamless = true
+color_ramp = SubResource("Gradient_7yid8")
+noise = SubResource("FastNoiseLite_hf1ey")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_65qmu"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_eiljp"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_65qmu")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_eiljp"]
+render_priority = 0
+shader = ExtResource("1_gx073")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_65qmu")
+shader_parameter/texture_mask = SubResource("NoiseTexture2D_eiljp")
+shader_parameter/emission_intensity = 2.0
+shader_parameter/time_scale = 0.1
+shader_parameter/texture_scale = Vector2(1, 1)
+shader_parameter/edge_softness = 1.0
+shader_parameter/pulseScale = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_7yid8"]
+
+[node name="R" type="Node3D"]
+transform = Transform3D(0.0973339, 0, 1.0177, 0, 1.02236, 0, -1.0177, 0, 0.0973339, 0, 0, 0)
+script = ExtResource("1_awouo")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0115531, 0.00510192, 0.00510382)
+material_override = SubResource("ShaderMaterial_eiljp")
+mesh = SubResource("SphereMesh_7yid8")

@@ -1,0 +1,58 @@
+[gd_scene load_steps=5 format=3 uid="uid://nygfsaaywltn"]
+
+[ext_resource type="PackedScene" uid="uid://cfk4behxun5v0" path="res://scenes/enemy/golem/simple-golem-extended.tscn" id="1_1s6fh"]
+[ext_resource type="Script" uid="uid://bw6nf5viaqtv7" path="res://scripts/golem/main.gd" id="1_o1tu7"]
+[ext_resource type="Script" uid="uid://du8nxdxbmqk8u" path="res://addons/health_component/health_component.gd" id="2_k0gmf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o1tu7"]
+radius = 8.0
+height = 26.0
+
+[node name="Golem" type="CharacterBody3D" node_paths=PackedStringArray("healthComponent", "staminaComponent")]
+collision_layer = 2
+slide_on_ceiling = false
+wall_min_slide_angle = 0.0
+floor_max_angle = 0.174533
+script = ExtResource("1_o1tu7")
+healthComponent = NodePath("Health")
+staminaComponent = NodePath("Stamina")
+metadata/_custom_type_script = "uid://bnnlj1bnrvksx"
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("2_k0gmf")
+CURRENT_HEALTH = 100
+metadata/_custom_type_script = "uid://du8nxdxbmqk8u"
+
+[node name="Stamina" type="Node" parent="."]
+script = ExtResource("2_k0gmf")
+CURRENT_HEALTH = 100
+HEALTH_REGEN = 10
+CANNOT_DIE = true
+metadata/_custom_type_script = "uid://du8nxdxbmqk8u"
+
+[node name="GolemModel" parent="." instance=ExtResource("1_1s6fh")]
+transform = Transform3D(12.58, 0, 0, 0, 12.58, 0, 0, 0, 12.58, 0.972465, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." groups=["enemy"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.0615, 0)
+shape = SubResource("CapsuleShape3D_o1tu7")
+
+[node name="ReactionTimer" type="Timer" parent="."]
+wait_time = 4.0
+one_shot = true
+
+[node name="AttackCooldown" type="Timer" parent="."]
+wait_time = 5.0
+one_shot = true
+
+[node name="CommitTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="RotateCooldownTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="RotateCommitTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true

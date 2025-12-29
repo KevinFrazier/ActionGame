@@ -1,0 +1,39 @@
+[gd_scene load_steps=9 format=3 uid="uid://cmqhlyhwb1t3m"]
+
+[ext_resource type="Shader" uid="uid://dwg68rfj25g1e" path="res://shaders/lightning.gdshader" id="1_4hcaw"]
+
+[sub_resource type="Gradient" id="Gradient_7yid8"]
+colors = PackedColorArray(0, 0, 0, 1, 0.810396, 0.239464, 0.0393834, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_7yid8"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hf1ey"]
+seamless = true
+color_ramp = SubResource("Gradient_7yid8")
+noise = SubResource("FastNoiseLite_7yid8")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xnrge"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7yid8"]
+render_priority = 0
+shader = ExtResource("1_4hcaw")
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_hf1ey")
+shader_parameter/texture_mask = SubResource("NoiseTexture2D_xnrge")
+shader_parameter/emission_intensity = 2.0
+shader_parameter/time_scale = 3.0
+shader_parameter/texture_scale = Vector2(1, 1)
+shader_parameter/edge_softness = 0.1
+shader_parameter/pulseScale = 1.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_4hcaw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hf1ey"]
+albedo_color = Color(0.617129, 0.192495, 0.0208478, 1)
+
+[node name="VfxSandbox" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0107057, 0.00284821, 0.00680166)
+material_override = SubResource("ShaderMaterial_7yid8")
+mesh = SubResource("SphereMesh_4hcaw")
+surface_material_override/0 = SubResource("StandardMaterial3D_hf1ey")

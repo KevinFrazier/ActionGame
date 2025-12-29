@@ -1,0 +1,67 @@
+[gd_scene load_steps=14 format=3 uid="uid://ckrj3as5oh3od"]
+
+[ext_resource type="Shader" uid="uid://b12qsx6l6mdod" path="res://shaders/slash.gdshader" id="1_nu12j"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_m6yuf"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_4f4bq"]
+frequency = 0.0001
+fractal_gain = 4.0
+cellular_distance_function = 2
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mct55"]
+height = 1000
+noise = SubResource("FastNoiseLite_4f4bq")
+
+[sub_resource type="Gradient" id="Gradient_mct55"]
+offsets = PackedFloat32Array(0, 0.1, 0.2)
+colors = PackedColorArray(0.74902, 0.25098, 0.74902, 1, 0, 0.501961, 0.501961, 1, 0.587078, 0.587078, 0.587078, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w3hoq"]
+gradient = SubResource("Gradient_mct55")
+
+[sub_resource type="Gradient" id="Gradient_4f4bq"]
+offsets = PackedFloat32Array(0.5, 0.98018, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_mct55"]
+gradient = SubResource("Gradient_4f4bq")
+
+[sub_resource type="Gradient" id="Gradient_0mc77"]
+offsets = PackedFloat32Array(0, 0.61982, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4f4bq"]
+gradient = SubResource("Gradient_0mc77")
+
+[sub_resource type="Gradient" id="Gradient_w3hoq"]
+offsets = PackedFloat32Array(0.2, 0.5, 0.52)
+colors = PackedColorArray(0.99558, 0.99558, 0.99558, 1, 0, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_w7ncs"]
+gradient = SubResource("Gradient_w3hoq")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_j8vqe"]
+render_priority = 0
+shader = ExtResource("1_nu12j")
+shader_parameter/progress = 0.0
+shader_parameter/derive_progress = -1.0
+shader_parameter/ease_progress = 0.0
+shader_parameter/time_scale = 1.0
+shader_parameter/anim_rot_amt = 1.0
+shader_parameter/base_noise = SubResource("NoiseTexture2D_mct55")
+shader_parameter/width_gradient_mask = SubResource("GradientTexture1D_w7ncs")
+shader_parameter/length_gradient_mask = SubResource("GradientTexture1D_4f4bq")
+shader_parameter/highlight = SubResource("GradientTexture1D_mct55")
+shader_parameter/zoom = 0.6
+shader_parameter/rotate_all = 0.0
+shader_parameter/emission_strength = 1.0
+shader_parameter/mix_strength = 1.2
+shader_parameter/color_lookup = SubResource("GradientTexture1D_w3hoq")
+
+[node name="Slash" type="Node3D"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.263432, 0, 0, 0, 0.996494, 0, 0, 0, 0.996494, -0.00207895, 0, 0)
+mesh = SubResource("QuadMesh_m6yuf")
+surface_material_override/0 = SubResource("ShaderMaterial_j8vqe")

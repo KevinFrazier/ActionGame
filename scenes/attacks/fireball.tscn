@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://n3wtyej2hdgb"]
+
+[ext_resource type="Script" uid="uid://d2hupfwauwnl6" path="res://scripts/iceball.gd" id="1_rnpk7"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_7yid8"]
+
+[node name="VfxSandbox" type="Node3D"]
+transform = Transform3D(0.827149, 0, 0.561836, 0, 1, 0, -0.561836, 0, 0.827149, 0, 0, 0)
+script = ExtResource("1_rnpk7")
+rotateSpeed = 0.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0115531, 0.00510192, 0.00510382)
+mesh = SubResource("SphereMesh_7yid8")

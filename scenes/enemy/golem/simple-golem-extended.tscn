@@ -1,0 +1,83 @@
+[gd_scene load_steps=5 format=3 uid="uid://cfk4behxun5v0"]
+
+[ext_resource type="PackedScene" uid="uid://blv1bkg61rd43" path="res://scenes/enemy/golem/simple-golem.glb" id="1_kkml1"]
+[ext_resource type="PackedScene" uid="uid://bgl2nby5a0atf" path="res://scenes/attacks/hitbox-general.tscn" id="2_1k683"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1k683"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eojgb"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="simple-golem" instance=ExtResource("1_kkml1")]
+
+[node name="Root" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019334, -0.0187856, -0.0441961)
+
+[node name="Skeleton3D" parent="Root" index="0"]
+bones/0/position = Vector3(0, 1.00903, -0.0552)
+bones/0/rotation = Quaternion(0.126519, 0, 0, 0.991964)
+bones/1/rotation = Quaternion(-0.399058, 0, 0, 0.916926)
+bones/2/rotation = Quaternion(0.058187, 0.0109591, 0.00994356, 0.998196)
+bones/4/rotation = Quaternion(-0.479387, -0.506549, -0.283098, 0.658371)
+bones/5/position = Vector3(0.0805112, 0.400681, -0.18623)
+bones/5/rotation = Quaternion(-0.0617623, 0.675771, -0.335375, 0.653485)
+bones/6/rotation = Quaternion(0.0387018, 0.0453752, -0.114081, 0.99168)
+bones/27/rotation = Quaternion(-0.507765, 0.509973, 0.276089, 0.637085)
+bones/28/position = Vector3(-0.175048, 0.363562, -0.124522)
+bones/28/rotation = Quaternion(0.0312736, -0.612491, 0.553352, 0.56363)
+bones/29/rotation = Quaternion(0.0726863, 0.0266364, 0.167788, 0.982779)
+bones/30/rotation = Quaternion(0.104825, -0.247495, -0.0407876, 0.962338)
+bones/54/rotation = Quaternion(-1.03958e-07, 0.643701, 0.765277, -1.24481e-07)
+bones/55/rotation = Quaternion(-0.144734, 0.000354068, 0.0702522, 0.986974)
+bones/57/rotation = Quaternion(-0.482748, 0.0460373, -0.0552538, 0.872801)
+bones/62/position = Vector3(0.134756, 0.0466067, 0.123718)
+bones/62/rotation = Quaternion(0.997267, 0.0195425, 0.000664201, 0.0712491)
+bones/63/rotation = Quaternion(-0.0403324, -0.0141957, 0.0034267, 0.99908)
+bones/64/rotation = Quaternion(-0.526114, 5.73154e-05, -1.20702e-06, 0.850414)
+bones/65/rotation = Quaternion(-8.11766e-08, 0.961249, -0.275683, -1.8748e-07)
+bones/69/rotation = Quaternion(0.798191, -0.060962, 0.102921, 0.590409)
+bones/70/rotation = Quaternion(0.251067, 0.0165936, -0.034853, 0.9672)
+bones/74/rotation = Quaternion(-0.679694, 0.679705, -0.194966, -0.194949)
+
+[node name="HandRightAttachment" type="BoneAttachment3D" parent="Root/Skeleton3D" index="1"]
+transform = Transform3D(-0.205763, -0.393266, 0.896104, 0.974079, -0.170245, 0.148953, 0.0939797, 0.903525, 0.418102, -0.943308, 1.46426, 0.418503)
+bone_name = "hand.R"
+bone_idx = 30
+
+[node name="HitBoxRightArm" parent="Root/Skeleton3D/HandRightAttachment" index="0" groups=["enemy"] instance=ExtResource("2_1k683")]
+collision_layer = 2
+damage = 20
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Root/Skeleton3D/HandRightAttachment/HitBoxRightArm" index="0"]
+shape = SubResource("BoxShape3D_1k683")
+
+[node name="HandLeftAttachment" type="BoneAttachment3D" parent="Root/Skeleton3D" index="2"]
+transform = Transform3D(-0.407216, 0.910209, -0.075457, -0.852462, -0.349122, 0.389129, 0.327845, 0.222784, 0.918087, 1.18367, 1.40391, -0.0990442)
+bone_name = "hand.L"
+bone_idx = 7
+
+[node name="HitBoxLeftArm" parent="Root/Skeleton3D/HandLeftAttachment" index="0" groups=["enemy"] instance=ExtResource("2_1k683")]
+collision_layer = 2
+damage = 20
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Root/Skeleton3D/HandLeftAttachment/HitBoxLeftArm" index="0"]
+transform = Transform3D(0.595735, 0.239819, -0.766542, -0.422378, 0.905301, -0.0450298, 0.683152, 0.350596, 0.640614, 0, -0.002, 0)
+shape = SubResource("BoxShape3D_1k683")
+
+[node name="RightFootAttachment" type="BoneAttachment3D" parent="Root/Skeleton3D" index="3"]
+transform = Transform3D(0.976839, -0.212575, 0.0244836, 0.0372752, 0.056431, -0.99777, 0.210707, 0.975541, 0.0629744, -0.347781, 0.328928, 0.650175)
+bone_name = "foot.R"
+bone_idx = 71
+
+[node name="HitBoxRightFoot" parent="Root/Skeleton3D/RightFootAttachment" index="0" groups=["enemy"] instance=ExtResource("2_1k683")]
+collision_layer = 2
+damage = 50
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Root/Skeleton3D/RightFootAttachment/HitBoxRightFoot" index="0"]
+transform = Transform3D(-0.616897, -0.00777625, 0.787005, 0.37338, 0.877371, 0.301344, -0.692839, 0.47975, -0.538344, -0.000208756, 0.000220581, 0.000233878)
+shape = SubResource("BoxShape3D_eojgb")
+
+[node name="AnimationPlayer" parent="." index="1"]
+autoplay = "Idle"
+blend_times = [&"Stomp", &"AttackLeft", 3600.0, &"Stomp", &"AttackRight", 3600.0, &"Stomp", &"Idle", 3600.0, &"Stomp", &"Move", 3600.0, &"Stomp", &"RESET", 3600.0, &"Stomp", &"Stomp", 3600.0]
